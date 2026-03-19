@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Film Student Assistant</title>
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div class="brand-title">Film Student Assistant</div>
+            <div class="brand-subtitle">Offline script breakdown • shots • schedule • call sheets</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="btnSyncStatus" class="chip" type="button" title="Offline-first. Data is stored locally.">
+            Offline
+          </button>
+          <button id="btnExport" class="btn secondary" type="button">Export</button>
+          <button id="btnImport" class="btn secondary" type="button">Import</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <aside class="sidebar" aria-label="Navigation">
+          <nav class="nav">
+            <a class="nav-item" href="#/projects" data-route="/projects">Projects</a>
+            <a class="nav-item" href="#/breakdown" data-route="/breakdown">Breakdown</a>
+            <a class="nav-item" href="#/shots" data-route="/shots">Shots</a>
+            <a class="nav-item" href="#/schedule" data-route="/schedule">Schedule</a>
+            <a class="nav-item" href="#/callsheet" data-route="/callsheet">Call Sheet</a>
+          </nav>
+          <div class="sidebar-footer">
+            <div class="muted small">
+              Tip: start in <b>Projects</b>, import a script, then do breakdown.
+            </div>
+          </div>
+        </aside>
+
+        <section class="content">
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+          <div id="view" class="view" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="modal" class="modal">
+      <form method="dialog" class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title" id="modalTitle">Modal</div>
+          <button class="icon-btn" value="cancel" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer" id="modalFooter">
+          <button class="btn secondary" value="cancel">Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
+
